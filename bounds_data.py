@@ -1,6 +1,5 @@
-"""Numbers for lr_upper_bound.tex: Schulman's lower bound, the upper bound of Corollary 2 (single sites) and the
-upper bound of Theorem 3 (blocks), on a grid of sigma. Writes bounds_corollary.txt and bounds_blocks.txt, which
-fig_bounds.py plots.
+"""Numbers for the paper: the upper bound of Corollary 4 (single sites) and the upper bound of Theorem 5 (blocks), on a
+grid of sigma. Writes bounds_corollary.txt and bounds_blocks.txt, which fig_bounds_jpa.py plots.
 
 Every series is summed up to r = R and the rest is bounded from above with
     pi(r) <= pi(R) (R/r)^(1+a)   for r >= R,
@@ -36,7 +35,7 @@ def tail(pi, a, sig):
     return pi[-1]**2 * R**(2 + sig) / (2*a - sig)
 
 
-# ---------------------------------------------------------------- Corollary 2 (single sites)
+# ---------------------------------------------------------------- Corollary 4 (single sites)
 def CU_alpha(a, sig):
     pi = pi_sib(a)
     return (np.sum(pi**2 * rr**(1 + sig)) + tail(pi, a, sig)) / (1/W(a) + S2(a))
@@ -53,7 +52,7 @@ def corollary(sig):
     return sig, res.fun, res.x, cf.fun, cf.x
 
 
-# ---------------------------------------------------------------- Theorem 3 (blocks)
+# ---------------------------------------------------------------- Theorem 5 (blocks)
 def D_r(sig, L):
     """D_r = sum over x in B_0, y in B_r of (y-x)^-(1+sig), or a lower bound on it"""
     s = 1 + sig
@@ -72,7 +71,7 @@ def log_g(C, sig, L):
 
 
 def block_C(a, sig, L, D):
-    """smallest C at which the bound of Theorem 3 is positive (1 if there is none)"""
+    """smallest C at which the bound of Theorem 5 is positive (1 if there is none)"""
     pi = pi_sib(a)
     pi2 = pi**2
     Wa = W(a)
@@ -117,10 +116,10 @@ if __name__ == "__main__":
     with Pool(6) as pool:
         cor = pool.map(corollary, sig_cor)
         np.savetxt("bounds_corollary.txt", np.array(cor), fmt="%.8f",
-                   header="sigma  C_U(Corollary 2)  alpha  closed_form  alpha_closed")
+                   header="sigma  C_U(Corollary 4)  alpha  closed_form  alpha_closed")
         print("corollary done", flush=True)
         blk = []
         for row in pool.imap(blocks, sig_blk):
             blk.append(row)
             print("sigma=%.2f  C=%.8f  L=%d  alpha=%.4f" % row, flush=True)
-            np.savetxt("bounds_blocks.txt", np.array(blk), fmt="%.10f", header="sigma  C_U(Theorem 3)  L  alpha")
+            np.savetxt("bounds_blocks.txt", np.array(blk), fmt="%.10f", header="sigma  C_U(Theorem 5)  L  alpha")

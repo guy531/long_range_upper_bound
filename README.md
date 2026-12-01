@@ -17,9 +17,6 @@ evaluate upper bounds on the critical amplitude $C_c(\sigma)$ and plot them (fig
 | `bounds_blocks.txt` | The bound of theorem 5 (blocks of $L$ sites). Columns: $\sigma$, the bound, $L$, $\alpha$. A value of 1 means that no bound below 1 was found for the block sizes tried. |
 | `fig_bounds_jpa.py` | Plots figure 1 from the two data files. The Monte Carlo thresholds in it are from table I of G. Gori *et al*, [Phys. Rev. E **96**, 012108 (2017)](https://doi.org/10.1103/PhysRevE.96.012108). |
 
-**Numbering.** The comments in `bounds_data.py` and the headers of the data files use the numbering of an earlier note:
-"Corollary 2" is corollary 4 of the paper, and "Theorem 3" is theorem 5.
-
 ## Usage
 
 The codes need Python 3 with NumPy, SciPy and Matplotlib.
